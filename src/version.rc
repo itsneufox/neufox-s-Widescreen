@@ -1,0 +1,34 @@
+// File properties shown by Windows. NWS_VERNUM and NWS_VERSION_RAW come from the Makefile.
+#include <winver.h>
+
+#define NWS_STR2(x) #x
+#define NWS_STR(x) NWS_STR2(x)
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION NWS_VERNUM
+PRODUCTVERSION NWS_VERNUM
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "neufox"
+            VALUE "FileDescription", "Widescreen mod for GTA San Andreas"
+            VALUE "FileVersion", NWS_STR(NWS_VERSION_RAW)
+            VALUE "InternalName", "neufoxWidescreen"
+            VALUE "LegalCopyright", "Copyright (c) 2026 neufox. MIT License."
+            VALUE "OriginalFilename", "neufoxWidescreen.asi"
+            VALUE "ProductName", "neufox's Widescreen"
+            VALUE "ProductVersion", NWS_STR(NWS_VERSION_RAW)
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
