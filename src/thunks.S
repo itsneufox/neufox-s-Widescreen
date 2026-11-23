@@ -47,6 +47,23 @@ _ws_menu_mouse_x:
     pop eax
     ret
 
+/* Replaces `fld [esi+6Ch]; fsub [esi+64h]` (esi = the menu manager) at the
+   start of the map's scroll limits, after setting the limits for this zoom. */
+    .globl _ws_map_scroll
+_ws_map_scroll:
+    push eax
+    push ecx
+    push edx
+    push esi
+    call _UpdateMapScroll
+    add esp, 4
+    pop edx
+    pop ecx
+    pop eax
+    fld dword ptr [esi + 0x6C]
+    fsub dword ptr [esi + 0x64]
+    ret
+
 /* Replaces `fld [TheCamera.m_f3rdPersonCHairMultX]` in the aim code: the
    horizontal offset of the crosshair from the centre, widened by Hor+. */
     .globl _ws_aim_mult_x

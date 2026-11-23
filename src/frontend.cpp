@@ -9,6 +9,7 @@
 #include <utility>
 
 extern "C" void ws_menu_mouse_x();
+extern "C" void ws_map_scroll();
 
 // The menus are drawn as one 4:3 picture in the middle of the screen. Their
 // hit-testing compares the mouse with the untransformed layout, so the mouse
@@ -24,6 +25,12 @@ namespace
     // How far the map cursor may go (x = 64..576), widened the same way.
     constexpr float kCursorLeft = 64.0f, kCursorRight = 576.0f;
     float g_cursorLeft = kCursorLeft, g_cursorRight = kCursorRight;
+    // Left and right scroll limits. The game moves the map so its left edge is
+    // not inside the frame, then so its right edge is not, both from where the
+    // map was. Zoomed out, the map is narrower than the wide frame: both fire,
+    // and the map flips to the other side of the centre every frame (the
+    // shaking). Then the limits are chosen so either one puts it in the middle.
+    float g_scrollLeft = kMapLeft, g_scrollRight = kMapRight;
 
     void UpdateMapFrame(float kx)
     {
@@ -97,6 +104,23 @@ namespace
     };
 }
 
+// Called by ws_map_scroll just before the scroll limits, with the menu
+// manager: m_fMapZoom (half the map's width) at +0x64.
+extern "C" void __cdecl UpdateMapScroll(const uint8_t* menu)
+{
+    const float halfWidth = *reinterpret_cast<const float*>(menu + 0x64);
+    if (2.0f * halfWidth >= g_mapRight - g_mapLeft)
+    {
+        g_scrollLeft = g_mapLeft;
+        g_scrollRight = g_mapRight;
+    }
+    else
+    {
+        g_scrollLeft = kCanvasCentre - halfWidth;
+        g_scrollRight = kCanvasCentre + halfWidth;
+    }
+}
+
 extern "C" int __cdecl RemapMenuMouseX(int x)
 {
     const scope::Xform xf = Menu();
@@ -120,9 +144,9 @@ namespace
             { 0x57533C, 0xD8, 0x0D, 0x8652B8, &g_mapLeftScale }, { 0x575361, 0xD8, 0x0D, 0x86536C, &g_mapRightScale },
             // Which tiles are streamed in
             { 0x573D64, 0xD9, 0x05, 0x858B34, &g_mapLeft },  { 0x573DCD, 0xD8, 0x05, 0x865260, &g_mapRight },
-            // Scroll limits
-            { 0x5787A5, 0xD8, 0x15, 0x858B34, &g_mapLeft },  { 0x5787B2, 0xD8, 0x25, 0x858B34, &g_mapLeft },
-            { 0x5787C6, 0xD8, 0x1D, 0x865260, &g_mapRight }, { 0x5787D3, 0xD9, 0x05, 0x865260, &g_mapRight },
+            // Scroll limits (x only; y stays)
+            { 0x5787A5, 0xD8, 0x15, 0x858B34, &g_scrollLeft },  { 0x5787B2, 0xD8, 0x25, 0x858B34, &g_scrollLeft },
+            { 0x5787C6, 0xD8, 0x1D, 0x865260, &g_scrollRight }, { 0x5787D3, 0xD9, 0x05, 0x865260, &g_scrollRight },
             // Keyboard/pad cursor reaching the left and right of the frame
             { 0x5782D0, 0xD8, 0x1D, 0x858B34, &g_mapLeft },  { 0x578374, 0xD8, 0x1D, 0x858B34, &g_mapLeft },
             { 0x5783F8, 0xD8, 0x1D, 0x858B34, &g_mapLeft },  { 0x577E1D, 0xD8, 0x1D, 0x865260, &g_mapRight },
@@ -141,6 +165,13 @@ namespace
             const uint8_t op[] = { s.op0, s.op1 };
             mem::RepointOperand(s.at, op, sizeof(op), s.operand, s.to);
         }
+
+        // The start of the scroll limits: the limits for this zoom are set first.
+        static const uint8_t scrollStart[] = { 0xD9, 0x46, 0x6C, 0xD8, 0x66, 0x64 };  // fld [esi+6Ch]; fsub [esi+64h]
+        if (mem::Matches(0x578785, scrollStart, sizeof(scrollStart)))
+            mem::WriteCall(0x578785, reinterpret_cast<const void*>(&ws_map_scroll), sizeof(scrollStart));
+        else
+            Log("skip: map scroll limits at 00578785 are already patched; the zoomed-out map may shake");
 
         // Mouse inside the map: call CMenuManager::StretchX (0x5733E0) with 60 / 580.
         // The cursor turns into the map's crosshair while dragging inside
