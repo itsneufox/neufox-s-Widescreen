@@ -140,6 +140,7 @@ namespace
             InstallHudScopes();
         if (config::frontend)
             InstallFrontendFixes();
+        InstallFpsCounter();
         Log("neufox's Widescreen %s installed on %s (aspect %s, Hor+ %d, HUD scale %.2f)", NWS_VERSION, region::Name(region::Detect()),
             config::forcedAspect > 0.0f ? "forced" : "auto", config::horPlus, config::hudScale);
     }

@@ -10,4 +10,5 @@ void InstallCutsceneBorders();
 void InstallSkipIntro();
 void InstallWaterFix();
 void InstallMenuSettings();
+void InstallFpsCounter();
 void DrawCrosshairPreview();

@@ -15,6 +15,12 @@ namespace config
 
     enum class Textdraws : uint8_t { Off, Scale, Box };
 
+    // FPS counter
+    enum class FpsCorner : uint8_t { TopLeft, TopRight, BottomLeft, BottomRight };
+    enum class FpsFont : uint8_t { Pricedown, Subtitles, Menu, Gothic };
+    enum class FpsColour : uint8_t { White, Green, Blue, Yellow, Red, Auto };
+    enum class FpsFormat : uint8_t { Suffix, Prefix, Number };  // "60 FPS", "FPS 60", "60"
+
     // Independently adjustable HUD parts.
     enum class HudPart : uint8_t
     {
@@ -66,6 +72,15 @@ namespace config
     extern Borders borders;         // live
     extern float borderSize;        // live; factor on the bar height
     extern float borderSlide;       // live; seconds for the bars to slide in/out, 0 = instant
+
+    // [FPS] (all live; work whether or not the widescreen fix is on)
+    extern bool fps;
+    extern FpsCorner fpsCorner;
+    extern FpsFont fpsFont;
+    extern FpsColour fpsColour;     // Auto: green, yellow or red by frame rate
+    extern FpsFormat fpsFormat;
+    extern float fpsSize;
+    extern float fpsOffsetX, fpsOffsetY;  // pixels at 1080p, + is right / down
 
     // [Startup]
     extern bool skipIntro;          // skip the logo and title videos

@@ -42,6 +42,14 @@ namespace config
     float borderSize = 1.0f;
     float borderSlide = 0.0f;
 
+    bool fps = false;
+    FpsCorner fpsCorner = FpsCorner::TopLeft;
+    FpsFont fpsFont = FpsFont::Pricedown;
+    FpsColour fpsColour = FpsColour::White;
+    FpsFormat fpsFormat = FpsFormat::Suffix;
+    float fpsSize = 1.0f;
+    float fpsOffsetX = 0.0f, fpsOffsetY = 0.0f;
+
     bool skipIntro = false;
 
     char logPath[260] = "";
@@ -149,6 +157,19 @@ namespace config
         borders = ReadEnum("Cutscenes", "Bars", Borders::Vanilla, borderModes);
         borderSize = ReadFloat("Cutscenes", "BarSize", 1.0f, 0.0f, 2.0f);
         borderSlide = ReadFloat("Cutscenes", "BarSlide", 0.0f, 0.0f, 5.0f);
+
+        fps = ReadBool("FPS", "Enable", false);
+        static const char* const corners[] = { "topleft", "topright", "bottomleft", "bottomright" };
+        fpsCorner = ReadEnum("FPS", "Position", FpsCorner::TopLeft, corners);
+        static const char* const fonts[] = { "pricedown", "subtitles", "menu", "gothic" };
+        fpsFont = ReadEnum("FPS", "Font", FpsFont::Pricedown, fonts);
+        static const char* const colours[] = { "white", "green", "blue", "yellow", "red", "auto" };
+        fpsColour = ReadEnum("FPS", "Colour", FpsColour::White, colours);
+        static const char* const formats[] = { "suffix", "prefix", "number" };
+        fpsFormat = ReadEnum("FPS", "Format", FpsFormat::Suffix, formats);
+        fpsSize = ReadFloat("FPS", "Size", 1.0f, 0.25f, 4.0f);
+        fpsOffsetX = ReadFloat("FPS", "OffsetX", 0.0f, -4000.0f, 4000.0f);
+        fpsOffsetY = ReadFloat("FPS", "OffsetY", 0.0f, -4000.0f, 4000.0f);
     }
 
     static bool IniTime(FILETIME& out)

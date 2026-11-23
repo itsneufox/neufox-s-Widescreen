@@ -127,6 +127,7 @@ namespace
         bool (*usable)() = nullptr;    // greyed out when false
         bool restart = false;          // only applies on the next start
         bool master = false;           // the WIDESCREEN switch itself
+        bool always = false;           // usable while WIDESCREEN is off (not part of the fix)
         const char* why = nullptr;     // shown when greyed out
     };
 
@@ -185,6 +186,25 @@ namespace
         { "OFF", "off", float(config::Textdraws::Off) }, { "SCALE", "scale", float(config::Textdraws::Scale) },
         { "16 X 9 BOX", "box", float(config::Textdraws::Box) },
     };
+    constexpr Choice kFpsCorners[] = {
+        { "TOP LEFT", "topleft", float(config::FpsCorner::TopLeft) }, { "TOP RIGHT", "topright", float(config::FpsCorner::TopRight) },
+        { "BOTTOM LEFT", "bottomleft", float(config::FpsCorner::BottomLeft) }, { "BOTTOM RIGHT", "bottomright", float(config::FpsCorner::BottomRight) },
+    };
+    constexpr Choice kFpsFonts[] = {
+        { "PRICEDOWN", "pricedown", float(config::FpsFont::Pricedown) }, { "SUBTITLES", "subtitles", float(config::FpsFont::Subtitles) },
+        { "MENU", "menu", float(config::FpsFont::Menu) }, { "GOTHIC", "gothic", float(config::FpsFont::Gothic) },
+    };
+    constexpr Choice kFpsColours[] = {
+        { "WHITE", "white", float(config::FpsColour::White) }, { "GREEN", "green", float(config::FpsColour::Green) },
+        { "BLUE", "blue", float(config::FpsColour::Blue) }, { "YELLOW", "yellow", float(config::FpsColour::Yellow) },
+        { "RED", "red", float(config::FpsColour::Red) }, { "BY FRAME RATE", "auto", float(config::FpsColour::Auto) },
+    };
+    constexpr Choice kFpsFormats[] = {
+        { "60 FPS", "suffix", float(config::FpsFormat::Suffix) }, { "FPS 60", "prefix", float(config::FpsFormat::Prefix) },
+        { "60", "number", float(config::FpsFormat::Number) },
+    };
+    bool FpsOn() { return config::fps; }
+
     bool WiderThan169() { return Width() / Height() > 16.0f / 9.0f + 0.01f || config::forcedAspect > 16.0f / 9.0f + 0.01f; }
     bool BarsOn() { return config::borders != config::Borders::Off; }
 
@@ -319,6 +339,31 @@ namespace
     const Setting sPartY { "MOVE UP / DOWN", "MOVE THIS PART UP OR DOWN", Kind::Slider,
         [] { return Part().offsetY; }, [](float v) { Part().offsetY = v; },
         [] { SaveFloat(PartSection(), "OffsetY", Part().offsetY, 0); }, 0.0f, { -300.0f, 300.0f, 10.0f }, {}, Opt{ .usable = PartMoves, .why = "THE CROSSHAIR CAN ONLY BE RESIZED" } };
+
+    const Setting sFps { "FPS COUNTER", "SHOW THE FRAME RATE", Kind::Toggle,
+        [] { return float(config::fps); }, [](float v) { config::fps = v > 0.5f; },
+        [] { SaveBool("FPS", "Enable", config::fps); }, 0.0f, {}, {}, Opt{ .always = true } };
+    const Setting sFpsCorner { "POSITION", "SCREEN CORNER OF THE FPS COUNTER", Kind::Choice,
+        [] { return float(config::fpsCorner); }, [](float v) { config::fpsCorner = config::FpsCorner(int(v)); },
+        [] { Save("FPS", "Position", IniOf(kFpsCorners, float(config::fpsCorner))); }, float(config::FpsCorner::TopLeft), {}, { kFpsCorners, 4 }, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsFont { "FONT", "FONT OF THE FPS COUNTER", Kind::Choice,
+        [] { return float(config::fpsFont); }, [](float v) { config::fpsFont = config::FpsFont(int(v)); },
+        [] { Save("FPS", "Font", IniOf(kFpsFonts, float(config::fpsFont))); }, float(config::FpsFont::Pricedown), {}, { kFpsFonts, 4 }, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsColour { "COLOUR", "COLOUR OF THE FPS COUNTER", Kind::Choice,
+        [] { return float(config::fpsColour); }, [](float v) { config::fpsColour = config::FpsColour(int(v)); },
+        [] { Save("FPS", "Colour", IniOf(kFpsColours, float(config::fpsColour))); }, float(config::FpsColour::White), {}, { kFpsColours, 6 }, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsFormat { "TEXT", "HOW THE FRAME RATE IS WRITTEN", Kind::Choice,
+        [] { return float(config::fpsFormat); }, [](float v) { config::fpsFormat = config::FpsFormat(int(v)); },
+        [] { Save("FPS", "Format", IniOf(kFpsFormats, float(config::fpsFormat))); }, float(config::FpsFormat::Suffix), {}, { kFpsFormats, 3 }, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsSize { "SIZE", "SIZE OF THE FPS COUNTER", Kind::Slider,
+        [] { return config::fpsSize; }, [](float v) { config::fpsSize = v; },
+        [] { SaveFloat("FPS", "Size", config::fpsSize); }, 1.0f, { 0.5f, 2.0f }, {}, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsX { "MOVE SIDEWAYS", "MOVE THE FPS COUNTER LEFT OR RIGHT", Kind::Slider,
+        [] { return config::fpsOffsetX; }, [](float v) { config::fpsOffsetX = v; },
+        [] { SaveFloat("FPS", "OffsetX", config::fpsOffsetX, 0); }, 0.0f, { -300.0f, 300.0f, 10.0f }, {}, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
+    const Setting sFpsY { "MOVE UP / DOWN", "MOVE THE FPS COUNTER UP OR DOWN", Kind::Slider,
+        [] { return config::fpsOffsetY; }, [](float v) { config::fpsOffsetY = v; },
+        [] { SaveFloat("FPS", "OffsetY", config::fpsOffsetY, 0); }, 0.0f, { -300.0f, 300.0f, 10.0f }, {}, Opt{ .usable = FpsOn, .always = true, .why = "THE FPS COUNTER IS OFF" } };
     // clang-format on
 
     // The pages
@@ -348,6 +393,8 @@ namespace
           { &sMenuLayout, &sMenuArea, &sWideMap, &sBackgrounds, &sLoading, &sVideos } },
         { "CUTSCENES", "Cutscenes", "CUTSCENE BARS / BAR SIZE / BAR SLIDE",
           { &sBars, &sBarSize, &sBarSlide } },
+        { "FPS COUNTER", "FPS Counter", "FRAME RATE ON SCREEN / POSITION / FONT / COLOUR / SIZE",
+          { &sFps, &sFpsCorner, &sFpsFont, &sFpsColour, &sFpsFormat, &sFpsSize, &sFpsX, &sFpsY }, true },
     };
     constexpr int kPageCount = sizeof(kPages) / sizeof(*kPages);
     constexpr int kList = -1;  // g_page while the category list is shown
@@ -364,7 +411,7 @@ namespace
 
     constexpr const char* kResetHelp = "RESTORE DEFAULTS FOR THIS PAGE";
     constexpr const char* kResetPartHelp = "RESTORE DEFAULTS FOR THIS PART";
-    constexpr const char* kEntryHelp = "FIELD OF VIEW / HUD / RADAR / MENUS / CUTSCENE BARS";
+    constexpr const char* kEntryHelp = "FIELD OF VIEW / HUD / RADAR / MENUS / CUTSCENE BARS / FPS COUNTER";
 
     // Category pages: rows on the left, every row with an explicit Y (the
     // game's automatic 30-unit spacing would not fit long pages). The first
@@ -568,7 +615,7 @@ namespace
 
     bool Available(const Setting& s)
     {
-        if (!s.opt.master && !config::widescreen)
+        if (!s.opt.master && !s.opt.always && !config::widescreen)
             return false;
         return !s.opt.usable || s.opt.usable();
     }

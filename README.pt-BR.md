@@ -74,6 +74,10 @@ seu jogo muda.
 - **Barras das cutscenes**: originais, desligadas, ou com barras laterais no enquadramento original exato, com deslize opcional.
 - **Contorno do texto**: o texto dos menus e do HUD ganha um contorno suave e redondo no lugar da sombra e da borda serrilhada. Opcional.
 
+**Extras**
+
+- **Contador de FPS**: a taxa de quadros no estilo do HUD do jogo, desligado por padrão. Dá para mudar o canto, a fonte (Pricedown, como o dinheiro e o relógio, ou outra fonte do jogo), a cor, o texto, o tamanho e a posição.
+
 **SA-MP e open.mp**
 
 - **Textdraws intactos até 16:9**: nessas telas, só o HUD e os menus do próprio jogo são corrigidos.
@@ -116,8 +120,9 @@ como a página Options do jogo:
 | HUD Parts | Tamanho e posição de cada parte do HUD |
 | Menus | Layout e área dos menus, mapa largo, fundos, telas de carregamento, vídeos de abertura |
 | Cutscenes | Barras das cutscenes, tamanho, deslize |
+| FPS Counter | Liga/desliga, posição, fonte, cor, texto, tamanho, deslocamento |
 
-Cada página tem o próprio Restore Defaults. Nas páginas Camera, HUD e HUD Parts o jogo continua
+Cada página tem o próprio Restore Defaults. Nas páginas Camera, HUD, HUD Parts e FPS Counter o jogo continua
 rodando atrás do menu, então você vê cada mudança na hora.
 
 **No `neufoxWidescreen.ini`**: tudo acima, e mais. Cada opção tem um comentário. Salve o

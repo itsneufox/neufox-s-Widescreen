@@ -73,6 +73,10 @@ leaves everything a server draws exactly as it was. Nothing else about your game
 - **Cutscene bars**: original, off, or pillarboxed to the exact original framing, with an optional slide.
 - **Text outline**: menu and HUD text gets a smooth, round outline instead of the shadow and blocky edge. Optional.
 
+**Extras**
+
+- **FPS counter**: the frame rate in the style of the game's HUD, off by default. Its corner, font (Pricedown, like the money and clock, or another of the game's fonts), colour, text, size and position can all be changed.
+
 **SA-MP and open.mp**
 
 - **Textdraws untouched up to 16:9**: there, only the game's own HUD and menus are corrected.
@@ -115,8 +119,9 @@ like the game's Options page:
 | HUD Parts | Size and position of each part of the HUD |
 | Menus | Menu layout and area, wide map, backgrounds, loading screens, intro videos |
 | Cutscenes | Cutscene bars, bar size, bar slide |
+| FPS Counter | On/off, position, font, colour, text, size, offset |
 
-Every page has its own Restore Defaults. On the Camera, HUD and HUD Parts pages the game keeps
+Every page has its own Restore Defaults. On the Camera, HUD, HUD Parts and FPS Counter pages the game keeps
 running behind the menu, so you see each change as you make it.
 
 **In `neufoxWidescreen.ini`**: everything above, and more. Every setting has a comment. Save the file and
