@@ -46,44 +46,49 @@ leaves everything a server draws exactly as it was. Nothing else about your game
 
 ## Features
 
-**The view**
+### The view
 
-- **Hor+**: wide screens show more at the sides instead of cutting off the top and bottom.
-- **Any aspect ratio**: 16:9, 16:10, 21:9, 32:9, taken from your window.
-- **Field of view**: a slider from 0.5x to 2x. Cutscenes keep their own framing.
-- **Aiming lines up**: the crosshair, aim direction, culling and sky all follow the wider view.
-- **Water at the edges**: no more water popping in and out at the sides.
-- **Round coronas**: lights and the sun stay round.
+Wide screens see more at the sides instead of losing the top and bottom (Hor+). The aspect ratio
+comes from your window, so 16:9, 16:10, 21:9 and 32:9 all just work. Field of view has a slider
+from 0.5x to 2x, and cutscenes keep their own framing.
 
-**The HUD**
+Everything that depends on the view follows it: the crosshair, where you actually aim, culling and
+the sky. Water stops popping in and out at the edges, and lights and the sun stay round.
 
-- **Original proportions**: every part keeps its shape and its distance from its edge.
-- **Round radar**: the original is a slightly wide oval, even at 4:3. This one is a circle.
-- **Square weapon icon**: the original draws it taller than wide; here it keeps the shape of its picture.
-- **Sizes**: the whole HUD, the radar and the crosshair, each with its own slider.
-- **HUD area**: keep the HUD inside 4:3, 16:10, 16:9 or 21:9 on ultrawide screens.
-- **Every part adjustable**: size and position of the radar, money, wanted level, timers, subtitles and more.
+### The HUD
 
-**Menus and screens**
+Every part of the HUD keeps its original shape and its distance from the edge. The radar is an
+actual circle (the original is a slightly wide oval, even at 4:3), and the weapon icon keeps the
+shape of its picture instead of being drawn taller than it is wide.
 
-- **Menus**: drawn in 4:3 proportions, with titles and pictures at the screen edges and the mouse lined up.
-- **Wide map**: the pause-menu map fills the screen and shows more of San Andreas.
-- **Loading screens and backgrounds**: keep their own shape, so widescreen artwork mods look right.
-- **Intro videos**: play without stretching, or skip them.
-- **Cutscene bars**: original, off, or pillarboxed to the exact original framing, with an optional slide.
-- **Text outline**: menu and HUD text gets a smooth, round outline instead of the shadow and blocky edge. Optional.
+The whole HUD, the radar and the crosshair each get their own size slider, and single parts like
+the radar, money, wanted level, timers and subtitles can be moved and resized. On ultrawide you can
+keep the HUD inside a 4:3, 16:10, 16:9 or 21:9 area.
 
-**Extras**
+### Menus and screens
 
-- **FPS counter**: the frame rate in the style of the game's HUD, off by default. Its corner, font (Pricedown, like the money and clock, or another of the game's fonts), colour, text, size and position can all be changed.
+Menus are drawn in 4:3 proportions, with titles and pictures out at the screen edges and the mouse
+where it should be. The pause-menu map fills the screen and shows more of San Andreas. Loading
+screens and backgrounds keep their own shape, so widescreen artwork mods look right, and the intro
+videos play without stretching (or you skip them).
 
-**SA-MP and open.mp**
+Cutscene bars can be the original ones, off, or pillarboxed to the exact original framing, with an
+optional slide. If you want, menu and HUD text can also get a smooth, round outline instead of the
+shadow and its blocky edge.
 
-- **Textdraws untouched up to 16:9**: there, only the game's own HUD and menus are corrected.
-- **Textdraw scaling on wider screens**: textdraws keep their 16:9 shape, panel by panel, or stay in a 16:9 box. Clicks follow them, and it can be turned off.
-- **`/hudscalefix`**: detected and handled, so it can stay on or off.
-- **open.mp's menu page**: works alongside it.
-- **Other widescreen fixes**: if one is installed, the mod tells you which file to remove instead of fixing everything twice.
+There's an FPS counter too, drawn like the rest of the HUD. It's off by default. You can pick its
+corner, font (Pricedown like the money and clock, or another of the game's fonts), colour, text,
+size and position.
+
+### SA-MP and open.mp
+
+Up to 16:9, textdraws aren't touched at all. Only the game's own HUD and menus get fixed. On wider
+screens textdraws keep their 16:9 shape, panel by panel, or stay inside a 16:9 box. Clicks follow
+them, and you can turn it off.
+
+`/hudscalefix` is detected and handled, so leave it on or off, it doesn't matter. It also works
+next to open.mp's own menu page. And if you already have another widescreen fix installed, the mod
+tells you which file to remove instead of fixing everything twice.
 
 <table>
   <tr>

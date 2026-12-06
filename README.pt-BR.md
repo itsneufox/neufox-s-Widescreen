@@ -47,44 +47,49 @@ seu jogo muda.
 
 ## Funcionalidades
 
-**A imagem**
+### A imagem
 
-- **Hor+**: telas largas mostram mais nas laterais em vez de cortar o topo e a base.
-- **Qualquer proporção**: 16:9, 16:10, 21:9, 32:9, detectada pela janela.
-- **Campo de visão**: um controle deslizante de 0.5x a 2x. As cutscenes mantêm o próprio enquadramento.
-- **Mira alinhada**: a mira, a direção do tiro, o culling e o céu acompanham a imagem mais larga.
-- **Água nas bordas**: a água não some e reaparece mais nas laterais.
-- **Coronas redondas**: luzes e o sol continuam redondos.
+Telas largas mostram mais nas laterais em vez de perder o topo e a base (Hor+). A proporção vem da
+sua janela, então 16:9, 16:10, 21:9 e 32:9 funcionam sem mexer em nada. O campo de visão tem um
+controle de 0.5x a 2x, e as cutscenes mantêm o próprio enquadramento.
 
-**O HUD**
+Tudo que depende da imagem acompanha: a mira, para onde você realmente atira, o culling e o céu. A
+água para de sumir e reaparecer nas bordas, e as luzes e o sol continuam redondos.
 
-- **Proporções originais**: cada parte mantém o formato e a distância da borda.
-- **Radar redondo**: o original é uma oval levemente larga, até em 4:3. Este é um círculo.
-- **Ícone da arma quadrado**: o original desenha mais alto que largo; aqui ele mantém o formato da imagem.
-- **Tamanhos**: o HUD inteiro, o radar e a mira, cada um com seu controle deslizante.
-- **Área do HUD**: mantém o HUD dentro de 4:3, 16:10, 16:9 ou 21:9 em monitores ultrawide.
-- **Cada parte ajustável**: tamanho e posição do radar, dinheiro, nível de procurado, timers, legendas e mais.
+### O HUD
 
-**Menus e telas**
+Cada parte do HUD mantém o formato original e a distância da borda. O radar é um círculo de
+verdade (o original é uma oval levemente larga, até em 4:3), e o ícone da arma mantém o formato da
+imagem em vez de ficar mais alto que largo.
 
-- **Menus**: desenhados em proporção 4:3, com títulos e imagens nas bordas da tela e o mouse alinhado.
-- **Mapa largo**: o mapa do menu de pausa ocupa a tela toda e mostra mais de San Andreas.
-- **Telas de carregamento e fundos**: mantêm o próprio formato, então mods com artes widescreen ficam certos.
-- **Vídeos de abertura**: tocam sem esticar, ou podem ser pulados.
-- **Barras das cutscenes**: originais, desligadas, ou com barras laterais no enquadramento original exato, com deslize opcional.
-- **Contorno do texto**: o texto dos menus e do HUD ganha um contorno suave e redondo no lugar da sombra e da borda serrilhada. Opcional.
+O HUD inteiro, o radar e a mira têm cada um o seu controle de tamanho, e dá para mover e
+redimensionar partes soltas, como radar, dinheiro, nível de procurado, timers e legendas. Em
+ultrawide você pode manter o HUD dentro de uma área 4:3, 16:10, 16:9 ou 21:9.
 
-**Extras**
+### Menus e telas
 
-- **Contador de FPS**: a taxa de quadros no estilo do HUD do jogo, desligado por padrão. Dá para mudar o canto, a fonte (Pricedown, como o dinheiro e o relógio, ou outra fonte do jogo), a cor, o texto, o tamanho e a posição.
+Os menus são desenhados em proporção 4:3, com títulos e imagens nas bordas da tela e o mouse no
+lugar certo. O mapa do menu de pausa ocupa a tela toda e mostra mais de San Andreas. Telas de
+carregamento e fundos mantêm o próprio formato, então mods com artes widescreen ficam certos, e os
+vídeos de abertura tocam sem esticar (ou você pula eles).
 
-**SA-MP e open.mp**
+As barras das cutscenes podem ser as originais, desligadas, ou com barras laterais no enquadramento
+original exato, com um deslize opcional. Se quiser, o texto dos menus e do HUD também pode ganhar
+um contorno suave e redondo no lugar da sombra com borda serrilhada.
 
-- **Textdraws intactos até 16:9**: nessas telas, só o HUD e os menus do próprio jogo são corrigidos.
-- **Escala de textdraws em telas mais largas**: os textdraws mantêm o formato de 16:9, painel por painel, ou ficam numa área 16:9. Os cliques acompanham, e dá para desligar.
-- **`/hudscalefix`**: detectado e tratado, pode ficar ligado ou desligado.
-- **Página de menu do open.mp**: funciona junto.
-- **Outros widescreen fixes**: se houver um instalado, o mod diz qual arquivo remover em vez de corrigir tudo duas vezes.
+Também tem um contador de FPS, desenhado como o resto do HUD. Vem desligado. Dá para escolher o
+canto, a fonte (Pricedown, como o dinheiro e o relógio, ou outra fonte do jogo), a cor, o texto, o
+tamanho e a posição.
+
+### SA-MP e open.mp
+
+Até 16:9, os textdraws não são tocados. Só o HUD e os menus do próprio jogo são corrigidos. Em
+telas mais largas, os textdraws mantêm o formato 16:9, painel por painel, ou ficam dentro de uma
+área 16:9. Os cliques acompanham, e dá para desligar.
+
+O `/hudscalefix` é detectado e tratado, então tanto faz deixar ligado ou desligado. Também funciona
+junto com a página de menu do próprio open.mp. E se você já tiver outro widescreen fix instalado, o
+mod avisa qual arquivo remover em vez de corrigir tudo duas vezes.
 
 <table>
   <tr>
