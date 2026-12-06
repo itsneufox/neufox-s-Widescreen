@@ -2,9 +2,9 @@
 
 English | [Português (Brasil)](README.pt-BR.md)
 
-[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
 [![open.mp](https://img.shields.io/badge/open.mp-✔-green.svg)](https://www.open.mp/)
-[![GTA SA](https://img.shields.io/badge/GTA_SA-1.0_US_%7C_EU-blue.svg)](#install)
+[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
+[![GTA SA](https://img.shields.io/badge/GTA_SA-1.0_US_%7C_EU-blue.svg)](#requirements)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Build](https://github.com/itsneufox/neufox-s-Widescreen/actions/workflows/build.yml/badge.svg)](https://github.com/itsneufox/neufox-s-Widescreen/actions/workflows/build.yml)
 
@@ -96,19 +96,25 @@ leaves everything a server draws exactly as it was. Nothing else about your game
   </tr>
 </table>
 
-## Install
+## Requirements
 
-1. Download `neufoxWidescreen-vX.X.X.zip` from the [releases page](../../releases).
+- GTA San Andreas **1.0 US or EU**.
+- An ASI loader, such as Silent's ASI Loader or modloader.
+
+## Installation
+
+1. Download `neufoxWidescreen-vX.X.X.X.zip` from the [releases page](../../releases).
 2. Copy `neufoxWidescreen.asi` and `neufoxWidescreen.ini` into your **GTA San Andreas** folder
    (or `scripts\`, or a folder inside `modloader\`).
 3. Remove any other widescreen fix.
 
-Requires GTA San Andreas **1.0 US or EU** and an ASI loader, such as Silent's ASI Loader or
-modloader. If the `.ini` is missing, it is created on first start.
+If the `.ini` is missing, it is created on first start.
 
-## Settings
+## Usage
 
-**In game**: *Options > Display Setup > Advanced > Widescreen Settings*, a list of categories
+### In game
+
+*Options > Display Setup > Advanced > Widescreen Settings* opens a list of categories
 like the game's Options page:
 
 | Category | Settings |
@@ -124,10 +130,12 @@ like the game's Options page:
 Every page has its own Restore Defaults. On the Camera, HUD, HUD Parts and FPS Counter pages the game keeps
 running behind the menu, so you see each change as you make it.
 
-**In `neufoxWidescreen.ini`**: everything above, and more. Every setting has a comment. Save the file and
+### In `neufoxWidescreen.ini`
+
+Everything above, and more. Every setting has a comment. Save the file and
 the change applies while the game runs.
 
-## Troubleshooting
+### Troubleshooting
 
 Set `Log = 1` under `[Debug]` and start the game. `neufoxWidescreen.log` lists what was patched
 and what was skipped, and why. Please attach it when you [report a problem](../../issues).
@@ -183,4 +191,4 @@ that patch is skipped and logged.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

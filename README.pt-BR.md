@@ -2,10 +2,10 @@
 
 [English](README.md) | Português (Brasil)
 
-[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
 [![open.mp](https://img.shields.io/badge/open.mp-✔-green.svg)](https://www.open.mp/)
-[![GTA SA](https://img.shields.io/badge/GTA_SA-1.0_US_%7C_EU-blue.svg)](#instalação)
-[![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
+[![SA-MP](https://img.shields.io/badge/SA--MP-✔-green.svg)](https://www.sa-mp.mp/)
+[![GTA SA](https://img.shields.io/badge/GTA_SA-1.0_US_%7C_EU-blue.svg)](#requisitos)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Build](https://github.com/itsneufox/neufox-s-Widescreen/actions/workflows/build.yml/badge.svg)](https://github.com/itsneufox/neufox-s-Widescreen/actions/workflows/build.yml)
 
 **Um widescreen fix bem feito para GTA San Andreas.** Qualquer formato de tela, um HUD que mantém
@@ -45,7 +45,7 @@ corrige apenas o que o próprio jogo desenha para 4:3 (HUD, menus, mapa, telas d
 barras das cutscenes) e deixa tudo o que o servidor desenha exatamente como estava. Nada mais no
 seu jogo muda.
 
-## Recursos
+## Funcionalidades
 
 **A imagem**
 
@@ -97,19 +97,25 @@ seu jogo muda.
   </tr>
 </table>
 
+## Requisitos
+
+- GTA San Andreas **1.0 US ou EU**.
+- Um ASI loader, como o Silent's ASI Loader ou o modloader.
+
 ## Instalação
 
-1. Baixe o `neufoxWidescreen-vX.X.X.zip` na [página de releases](../../releases).
+1. Baixe o `neufoxWidescreen-vX.X.X.X.zip` na [página de releases](../../releases).
 2. Copie `neufoxWidescreen.asi` e `neufoxWidescreen.ini` para a pasta do **GTA San Andreas**
    (ou para `scripts\`, ou para uma pasta dentro de `modloader\`).
 3. Remova qualquer outro widescreen fix.
 
-Requer GTA San Andreas **1.0 US ou EU** e um ASI loader, como o Silent's ASI Loader ou o
-modloader. Se o `.ini` não existir, ele é criado na primeira vez que o jogo abre.
+Se o `.ini` não existir, ele é criado na primeira vez que o jogo abre.
 
-## Configurações
+## Uso
 
-**No jogo**: *Options > Display Setup > Advanced > Widescreen Settings*, uma lista de categorias
+### No jogo
+
+*Options > Display Setup > Advanced > Widescreen Settings* abre uma lista de categorias
 como a página Options do jogo:
 
 | Categoria | Opções |
@@ -125,15 +131,17 @@ como a página Options do jogo:
 Cada página tem o próprio Restore Defaults. Nas páginas Camera, HUD, HUD Parts e FPS Counter o jogo continua
 rodando atrás do menu, então você vê cada mudança na hora.
 
-**No `neufoxWidescreen.ini`**: tudo acima, e mais. Cada opção tem um comentário. Salve o
+### No `neufoxWidescreen.ini`
+
+Tudo acima, e mais. Cada opção tem um comentário. Salve o
 arquivo e a mudança vale com o jogo aberto.
 
-## Problemas
+### Problemas
 
 Coloque `Log = 1` em `[Debug]` e abra o jogo. O `neufoxWidescreen.log` lista o que foi aplicado,
 o que foi pulado e por quê. Anexe ele quando [reportar um problema](../../issues).
 
-## Compilando
+## Compilação
 
 Precisa do toolchain MinGW-w64 i686 (`g++-mingw-w64-i686` no Debian/Ubuntu).
 
@@ -185,4 +193,4 @@ bytes, aquele patch é pulado e registrado no log.
 
 ## Licença
 
-MIT, veja [LICENSE](LICENSE).
+Este projeto está licenciado sob a Licença MIT. Veja [LICENSE](LICENSE).
